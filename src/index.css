@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Pretendard Variable', Pretendard, sans-serif;
+    background-color: #000000;
+    color: #FFD700;
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-15px) rotate(-8deg); }
+  20%, 40%, 60%, 80% { transform: translateX(15px) rotate(8deg); }
+}
+
+@keyframes neonFlash {
+  0% { background-color: rgba(255, 215, 0, 0); }
+  20% { background-color: rgba(255, 215, 0, 0.15); }
+  40% { background-color: rgba(255, 50, 50, 0.1); }
+  60% { background-color: rgba(255, 215, 0, 0.12); }
+  100% { background-color: rgba(255, 215, 0, 0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
+  50% { filter: drop-shadow(0 0 40px rgba(255,215,0,1)) drop-shadow(0 0 80px rgba(255,215,0,0.5)); }
+}
+
+@layer utilities {
+  .animate-shake {
+    animation: shake 0.12s ease-in-out infinite;
+  }
+  .animate-neon {
+    animation: neonFlash 0.4s ease-out;
+  }
+  .animate-pop {
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  .animate-pulse-gold {
+    animation: pulse-gold 1s ease-in-out infinite;
+  }
+}
